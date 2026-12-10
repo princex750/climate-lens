@@ -1,13 +1,1368 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Topics | Climate Lens</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+    --green: #237b52;
+    --dark: #142c23;
+    --light: #f5f8f4;
+    --muted: #718078;
+    --white: #ffffff;
+    --border: #e8eee9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--light);
+    color: var(--dark);
+}
+
+button, input {
+    font: inherit;
+}
+
+/* NAVBAR */
+
+.navbar {
+    height: 76px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Manrope', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--green);
+}
+
+.logo i {
+    color: var(--green);
+    margin-right: 5px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: #66736b;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--green);
+}
+
+.nav-button {
+    background: var(--green);
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: none;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    padding: 80px 7% 65px;
+    background:
+    radial-gradient(circle at 85% 20%, #dceee0 0, transparent 30%),
+    linear-gradient(120deg, #edf6ed, #f7faf5);
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.eyebrow {
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(38px, 6vw, 66px);
+    line-height: 1.13;
+    letter-spacing: -3px;
+    max-width: 760px;
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero p {
+    color: #65736a;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 590px;
+    margin: 22px 0 30px;
+}
+
+.search-box {
+    background: white;
+    max-width: 590px;
+    padding: 8px 9px 8px 18px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 8px 30px #183a2510;
+    border: 1px solid var(--border);
+}
+
+.search-box i {
+    color: #89978e;
+}
+
+.search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 12px;
+    min-width: 0;
+    font-size: 14px;
+}
+
+.search-box button {
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 21px;
+    cursor: pointer;
+}
+
+/* GENERAL */
+
+.container {
+    padding: 65px 7%;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 28px;
+    gap: 15px;
+}
+
+.section-heading h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 29px;
+    letter-spacing: -1px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.view-all {
+    color: var(--green);
+    font-size: 14px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* CATEGORIES */
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+}
+
+.category {
+    border: 1px solid var(--border);
+    background: white;
+    padding: 22px 12px;
+    border-radius: 13px;
+    text-align: center;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.category:hover,
+.category.selected {
+    border-color: var(--green);
+    background: #edf6ef;
+    transform: translateY(-3px);
+}
+
+.category .icon {
+    width: 48px;
+    height: 48px;
+    margin: auto auto 13px;
+    display: grid;
+    place-items: center;
+    background: #eaf4eb;
+    border-radius: 12px;
+    color: var(--green);
+    font-size: 20px;
+}
+
+.category h4 {
+    font-size: 13px;
+}
+
+/* FEATURED */
+
+.featured-section {
+    background: white;
+}
+
+.featured-card {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #f2f6f1;
+    min-height: 350px;
+}
+
+.featured-image {
+    min-height: 350px;
+    background:
+    linear-gradient(0deg, #10291b35, transparent),
+    url('https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1200') center/cover;
+}
+
+.featured-content {
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.tag {
+    color: var(--green);
+    background: #e4f1e5;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    width: fit-content;
+    text-transform: uppercase;
+}
+
+.featured-content h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 33px;
+    line-height: 1.25;
+    margin: 20px 0 15px;
+}
+
+.featured-content p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.read-button {
+    background: var(--green);
+    color: white;
+    text-decoration: none;
+    padding: 13px 20px;
+    border-radius: 8px;
+    width: fit-content;
+    margin-top: 24px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+}
+
+/* TOPIC CARDS */
+
+.topic-section {
+    padding-top: 65px;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+.filter {
+    padding: 9px 17px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    color: #66736b;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.filter.active,
+.filter:hover {
+    background: var(--green);
+    color: white;
+    border-color: var(--green);
+}
+
+.topic-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 23px;
+}
+
+.topic-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: .25s;
+    cursor: pointer;
+}
+
+.topic-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px #153c2510;
+}
+
+.topic-image {
+    height: 205px;
+    position: relative;
+    overflow: hidden;
+}
+
+.topic-image img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.topic-card:hover img {
+    transform: scale(1.06);
+}
+
+.topic-label {
+    position: absolute;
+    left: 15px;
+    top: 15px;
+    background: white;
+    color: var(--green);
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.bookmark {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    height: 34px;
+    width: 34px;
+    border-radius: 50%;
+    border: none;
+    background: white;
+    color: #63746a;
+    cursor: pointer;
+}
+
+.bookmark.saved {
+    color: #237b52;
+}
+
+.topic-info {
+    padding: 21px;
+}
+
+.topic-info h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.topic-info p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 66px;
+}
+
+.topic-footer {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+    margin-top: 18px;
+    padding-top: 15px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.topic-footer a {
+    color: var(--green);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.no-results {
+    display: none;
+    text-align: center;
+    padding: 50px;
+    color: var(--muted);
+    grid-column: 1/-1;
+}
+
+/* CTA */
+
+.cta {
+    margin: 0 7% 75px;
+    padding: 55px;
+    border-radius: 18px;
+    background: #173d2c;
+    color: white;
+    text-align: center;
+}
+
+.cta h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 31px;
+}
+
+.cta p {
+    color: #c2d4c7;
+    margin: 15px auto 25px;
+    font-size: 14px;
+}
+
+.cta a {
+    display: inline-block;
+    background: #d9edda;
+    color: #173d2c;
+    padding: 13px 22px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+/* FOOTER */
+
+footer {
+    background: white;
+    border-top: 1px solid var(--border);
+    padding: 35px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #10271dc9;
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 600px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 17px;
+    padding: 30px;
+    position: relative;
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    border: none;
+    background: #edf4ee;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.modal-content h2 {
+    font-family: 'Manrope', sans-serif;
+    margin: 20px 0 12px;
+}
+
+.modal-content p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+    .categories {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .topic-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    .navbar {
+        height: 65px;
+        padding: 0 5%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: white;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+        box-shadow: 0 10px 20px #00000010;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-button {
+        width: 100%;
+    }
+
+    .hero {
+        padding: 55px 5%;
+    }
+
+    .hero h1 {
+        letter-spacing: -1.5px;
+    }
+
+    .container {
+        padding: 45px 5%;
+    }
+
+    .categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .featured-card {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-image {
+        min-height: 220px;
+    }
+
+    .featured-content {
+        padding: 25px;
+    }
+
+    .featured-content h2 {
+        font-size: 26px;
+    }
+
+    .topic-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 24px;
+    }
+
+    .cta {
+        margin: 0 5% 45px;
+        padding: 35px 20px;
+    }
+
+    .cta h2 {
+        font-size: 25px;
+    }
+
+    footer {
+        padding: 30px 5%;
+    }
+}
+</style>
 </head>
+
 <body>
-    <header>
-        
-    </header>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <div class="logo">
+        <i class="fa-solid fa-earth-americas"></i>
+        Climate<span>Lens</span>
+    </div>
+
+    <div class="nav-links" id="navLinks">
+        <a href="#">Home</a>
+        <a href="#" class="active">Explore Topics</a>
+        <a href="#featured">Featured</a>
+        <a href="#topics">Discover</a>
+        <a href="#about">About</a>
+        <button class="nav-button" onclick="document.querySelector('#topics').scrollIntoView({behavior:'smooth'})">
+            Start Exploring
+        </button>
+    </div>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            <i class="fa-solid fa-leaf"></i> Knowledge for a greener planet
+        </div>
+
+        <h1>
+            Explore the world.<br>
+            Understand our <span>climate.</span>
+        </h1>
+
+        <p>
+            Discover the science, stories and solutions shaping our planet.
+            Explore climate topics and understand how our actions impact
+            the future of Earth.
+        </p>
+
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput"
+            placeholder="Search climate topics...">
+            <button onclick="searchTopics()">Search</button>
+        </div>
+
+    </div>
+</header>
+
+<!-- CATEGORIES -->
+<section class="container">
+
+    <div class="section-heading">
+        <div>
+            <h2>Explore Categories</h2>
+            <p>Start with a topic that interests you.</p>
+        </div>
+    </div>
+
+    <div class="categories">
+
+        <div class="category selected" data-category="all">
+            <div class="icon"><i class="fa-solid fa-globe"></i></div>
+            <h4>All Topics</h4>
+        </div>
+
+        <div class="category" data-category="climate">
+            <div class="icon"><i class="fa-solid fa-temperature-high"></i></div>
+            <h4>Climate Science</h4>
+        </div>
+
+        <div class="category" data-category="energy">
+            <div class="icon"><i class="fa-solid fa-solar-panel"></i></div>
+            <h4>Renewable Energy</h4>
+        </div>
+
+        <div class="category" data-category="pollution">
+            <div class="icon"><i class="fa-solid fa-smog"></i></div>
+            <h4>Pollution</h4>
+        </div>
+
+        <div class="category" data-category="nature">
+            <div class="icon"><i class="fa-solid fa-tree"></i></div>
+            <h4>Biodiversity</h4>
+        </div>
+
+        <div class="category" data-category="lifestyle">
+            <div class="icon"><i class="fa-solid fa-recycle"></i></div>
+            <h4>Sustainability</h4>
+        </div>
+
+    </div>
+</section>
+
+<!-- FEATURED -->
+<section class="container featured-section" id="featured">
+
+    <div class="section-heading">
+        <div>
+            <h2>Featured Story</h2>
+            <p>A deeper look at the biggest environmental challenges.</p>
+        </div>
+    </div>
+
+    <div class="featured-card">
+
+        <div class="featured-image"></div>
+
+        <div class="featured-content">
+
+            <span class="tag">Editor's Pick</span>
+
+            <h2>Our Planet Is Changing. Here's What You Need to Know.</h2>
+
+            <p>
+                Understand the causes of climate change, its impact
+                on ecosystems and communities, and the solutions
+                that can help protect our future.
+            </p>
+
+            <button class="read-button"
+            onclick="openFeatured()">
+                Explore Story <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- TOPICS -->
+<section class="container topic-section" id="topics">
+
+    <div class="section-heading">
+        <div>
+            <h2>Discover Climate Topics</h2>
+            <p>Explore knowledge and solutions for a sustainable future.</p>
+        </div>
+
+        <span class="view-all" id="topicCount">12 Topics</span>
+    </div>
+
+    <div class="filters">
+        <button class="filter active" data-filter="all">All Topics</button>
+        <button class="filter" data-filter="climate">Climate</button>
+        <button class="filter" data-filter="energy">Energy</button>
+        <button class="filter" data-filter="pollution">Pollution</button>
+        <button class="filter" data-filter="nature">Nature</button>
+        <button class="filter" data-filter="lifestyle">Lifestyle</button>
+    </div>
+
+    <div class="topic-grid" id="topicGrid">
+
+        <!-- TOPIC 1 -->
+        <article class="topic-card" data-category="climate"
+        data-title="Global Warming"
+        data-description="Global warming refers to the long-term increase in Earth's average surface temperature, primarily driven by human activities that release greenhouse gases. Burning fossil fuels, deforestation and industrial processes contribute to this warming.">
+            <div class="topic-image">
+                <img src="https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?w=800"
+                alt="Climate change">
+                <span class="topic-label">Climate Science</span>
+                <button class="bookmark" aria-label="Save topic"><i class="fa-regular fa-bookmark"></i></button>
+            </div>
+            <div class="topic-info">
+                <h3>Global Warming</h3>
+                <p>Understand rising temperatures, greenhouse gases and their impact on Earth's ecosystems.</p>
+                <div class="topic-footer">
+                    <span><i class="fa-regular fa-clock"></i> 6 min read</span>
+                    <a href="#">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </article>
+
+        <!-- TOPIC 2 -->
+        <article class="topic-card" data-category="energy"
+        data-title="Solar Energy"
+        data-description="Solar energy uses sunlight to produce electricity or heat. Solar panels convert sunlight into electrical energy, offering a renewable alternative to fossil fuels.">
+            <div class="topic-image">
+                <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800"
+                alt="Solar panels">
+                <span class="topic-label">Renewable Energy</span>
+                <button class="bookmark" aria-label="Save topic"><i class="fa-regular fa-bookmark"></i></button>
+            </div>
+            <div class="topic-info">
+                <h3>Solar Energy</h3>
+                <p>Discover how sunlight can power homes, industries and a cleaner future.</p>
+                <div class="topic-footer">
+                    <span><i class="fa-regular fa-clock"></i> 5 min read</span>
+                    <a href="#">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </article>
+
+        <!-- TOPIC 3 -->
+        <article class="topic-card" data-category="nature"
+        data-title="Deforestation"
+        data-description="Deforestation is the large-scale removal of forests. It contributes to habitat loss, biodiversity decline and increased carbon emissions. Forest conservation and restoration are important climate solutions.">
+            <div class="topic-image">
+                <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=800"
+                alt="Forest">
+                <span class="topic-label">Biodiversity</span>
+                <button class="bookmark" aria-label="Save topic"><i class="fa-regular fa-bookmark"></i></button>
+            </div>
+            <div class="topic-info">
+                <h3>Deforestation</h3>
+                <p>Explore why forests are disappearing and how their loss affects our planet.</p>
+                <div class="topic-footer">
+                    <span><i class="fa-regular fa-clock"></i> 7 min read</span>
+                    <a href="#">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </article>
+
+        <!-- TOPIC 4 -->
+        <article class="topic-card" data-category="pollution"
+        data-title="Air Pollution"
+        data-description="Air pollution occurs when harmful gases, particles and pollutants enter the atmosphere. Sources include vehicles, industrial activity, burning fuels and dust. Clean transport and cleaner energy can help reduce pollution.">
+            <div class="topic-image">
+                <img src="https://images.unsplash.com/photo-1516937941344-00b4e0337589?w=800"
+                alt="Industrial pollution">
+                <span class="topic-label">Pollution</span>
+                <button class="bookmark" aria-label="Save topic"><i class="fa-regular fa-bookmark"></i></button>
+            </div>
+            <div class="topic-info">
+                <h3>Air Pollution</h3>
+                <p>Learn about harmful emissions, air quality and their environmental effects.</p>
+                <div class="topic-footer">
+                    <span><i class="fa-regular fa-clock"></i> 5 min read</span>
+                    <a href="#">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </article>
+
+        <!-- TOPIC 5 -->
+        <article class="topic-card" data-category="energy"
+        data-title="Wind Energy"
+        data-description="Wind energy converts the movement of air into electricity through wind turbines. It is a renewable energy source that can help reduce dependence on fossil fuels.">
+            <div class="topic-image">
+                <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=800"
+                alt="Wind turbines">
+                <span class="topic-label">Renewable Energy</span>
+                <button class="bookmark" aria-label="Save topic"><i class="fa-regular fa-bookmark"></i></button>
+            </div>
+            <div class="topic-info">
+                <h3>Wind Energy</h3>
+                <p>Understand how wind turbines generate clean electricity around the world.</p>
+                <div class="topic-footer">
+                    <span><i class="fa-regular fa-clock"></i> 4 min read</span>
+                    <a href="#">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </article>
+
+        <!-- TOPIC 6 -->
+        <article class="topic-card" data-category="climate"
+        data-title="Rising Sea Levels"
+        data-description="Global sea levels rise mainly due to the expansion of warming ocean water and the melting of glaciers and ice sheets. Rising seas threaten coastal communities and ecosystems.">
+            <div class="topic-image">
+                <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=800"
+                alt="Ocean">
+                <span class="topic-label">Climate Science</span>
+                <button class="bookmark" aria-label="Save topic"><i class="fa-regular fa-bookmark"></i></button>
+            </div>
+            <div class="topic-info">
+                <h3>Rising Sea Levels</h3>
+                <p>Discover how melting ice and warmer oceans threaten coastal communities.</p>
+                <div class="topic-footer">
+                    <span><i class="fa-regular fa-clock"></i> 6 min read</span>
+                    <a href="#">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </article>
+
+        <!-- TOPIC 7 -->
+        <article class="topic-card" data-category="lifestyle"
+        data-title="Sustainable Living"
+        data-description="Sustainable living means making everyday choices that reduce environmental impact. Examples include saving energy, reducing waste, using reusable products and choosing sustainable transport.">
+            <div class="topic-image">
+                <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800"
+                alt="Green lifestyle">
+                <span class="topic-label">Sustainability</span>
+                <button class="bookmark" aria-label="Save topic"><i class="fa-regular fa-bookmark"></i></button>
+            </div>
+            <div class="topic-info">
+                <h3>Sustainable Living</h3>
+                <p>Simple lifestyle choices that can reduce your environmental footprint.</p>
+                <div class="topic-footer">
+                    <span><i class="fa-regular fa-clock"></i> 5 min read</span>
+                    <a href="#">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </article>
+
+        <!-- TOPIC 8 -->
+        <article class="topic-card" data-category="pollution"
+        data-title="Plastic Pollution"
+        data-description="Plastic pollution happens when plastic waste accumulates in the environment. It can harm wildlife, contaminate ecosystems and break down into microplastics. Reducing single-use plastic and improving waste management are important solutions.">
+            <div class="topic-image">
+                <img src="https://images.unsplash.com/photo-1618477461853-cf6ed80faba5?w=800"
+                alt="Plastic waste">
+                <span class="topic-label">Pollution</span>
+                <button class="bookmark" aria-label="Save topic"><i class="fa-regular fa-bookmark"></i></button>
+            </div>
+            <div class="topic-info">
+                <h3>Plastic Pollution</h3>
+                <p>Explore the growing plastic waste crisis and ways to reduce it.</p>
+                <div class="topic-footer">
+                    <span><i class="fa-regular fa-clock"></i> 6 min read</span>
+                    <a href="#">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </article>
+
+        <!-- TOPIC 9 -->
+        <article class="topic-card" data-category="nature"
+        data-title="Biodiversity Loss"
+        data-description="Biodiversity describes the variety of life on Earth. Habitat destruction, pollution, climate change and overexploitation threaten species and ecosystems. Protecting habitats helps conserve biodiversity.">
+            <div class="topic-image">
+                <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=800"
+                alt="Wildlife">
+                <span class="topic-label">Biodiversity</span>
+                <button class="bookmark" aria-label="Save topic"><i class="fa-regular fa-bookmark"></i></button>
+            </div>
+            <div class="topic-info">
+                <h3>Biodiversity Loss</h3>
+                <p>Understand why protecting wildlife and natural habitats matters.</p>
+                <div class="topic-footer">
+                    <span><i class="fa-regular fa-clock"></i> 7 min read</span>
+                    <a href="#">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </article>
+
+        <!-- TOPIC 10 -->
+        <article class="topic-card" data-category="climate"
+        data-title="Greenhouse Effect"
+        data-description="The greenhouse effect is a natural process in which atmospheric gases trap heat and keep Earth warm enough for life. Human activities increase greenhouse gas concentrations and intensify this effect.">
+            <div class="topic-image">
+                <img src="https://images.unsplash.com/photo-1534088568595-a066f410bcda?w=800"
+                alt="Atmosphere">
+                <span class="topic-label">Climate Science</span>
+                <button class="bookmark" aria-label="Save topic"><i class="fa-regular fa-bookmark"></i></button>
+            </div>
+            <div class="topic-info">
+                <h3>Greenhouse Effect</h3>
+                <p>Learn how atmospheric gases trap heat and influence Earth's temperature.</p>
+                <div class="topic-footer">
+                    <span><i class="fa-regular fa-clock"></i> 5 min read</span>
+                    <a href="#">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </article>
+
+        <!-- TOPIC 11 -->
+        <article class="topic-card" data-category="energy"
+        data-title="Hydropower"
+        data-description="Hydropower generates electricity using moving water. It is a renewable energy source, although dams and other hydropower projects can affect river ecosystems and communities.">
+            <div class="topic-image">
+                <img src="https://images.unsplash.com/photo-1437482078695-73f5ca6c96e2?w=800"
+                alt="Waterfall">
+                <span class="topic-label">Renewable Energy</span>
+                <button class="bookmark" aria-label="Save topic"><i class="fa-regular fa-bookmark"></i></button>
+            </div>
+            <div class="topic-info">
+                <h3>Hydropower</h3>
+                <p>Discover how flowing water can produce electricity and its environmental trade-offs.</p>
+                <div class="topic-footer">
+                    <span><i class="fa-regular fa-clock"></i> 4 min read</span>
+                    <a href="#">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </article>
+
+        <!-- TOPIC 12 -->
+        <article class="topic-card" data-category="lifestyle"
+        data-title="Waste Management"
+        data-description="Waste management includes collecting, sorting, recycling, treating and safely disposing of waste. Better waste systems help conserve resources and reduce pollution.">
+            <div class="topic-image">
+                <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=800"
+                alt="Recycling">
+                <span class="topic-label">Sustainability</span>
+                <button class="bookmark" aria-label="Save topic"><i class="fa-regular fa-bookmark"></i></button>
+            </div>
+            <div class="topic-info">
+                <h3>Waste Management</h3>
+                <p>Learn about recycling, waste reduction and building a circular economy.</p>
+                <div class="topic-footer">
+                    <span><i class="fa-regular fa-clock"></i> 5 min read</span>
+                    <a href="#">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </article>
+
+        <div class="no-results" id="noResults">
+            <i class="fa-solid fa-magnifying-glass fa-2x"></i>
+            <h3 style="margin-top:15px">No topics found</h3>
+            <p>Try searching with a different keyword.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="about">
+    <h2>Small Actions. Big Impact.</h2>
+    <p>
+        Knowledge is the first step towards protecting our planet.
+        Explore, learn and become part of the solution.
+    </p>
+    <a href="#topics">Discover More Topics <i class="fa-solid fa-arrow-right"></i></a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div>
+        <div class="logo">
+            <i class="fa-solid fa-earth-americas"></i>
+            Climate<span>Lens</span>
+        </div>
+        <p style="margin-top:10px">Understand climate. Inspire change.</p>
+    </div>
+
+    <div class="footer-links">
+        <a href="#">Home</a>
+        <a href="#topics">Explore</a>
+        <a href="#about">About</a>
+    </div>
+
+    <p>© 2026 Climate Lens. All rights reserved.</p>
+</footer>
+
+<!-- TOPIC MODAL -->
+<div class="modal" id="topicModal">
+    <div class="modal-content">
+
+        <button class="close-modal" id="closeModal">
+            &times;
+        </button>
+
+        <span class="tag" id="modalCategory">Climate Science</span>
+
+        <h2 id="modalTitle">Topic Title</h2>
+
+        <p id="modalDescription">Topic description.</p>
+
+        <p>
+            <strong>Why does it matter?</strong><br>
+            Understanding environmental challenges helps us
+            make informed decisions, support better solutions
+            and protect ecosystems for future generations.
+        </p>
+
+        <button class="read-button" id="modalCloseButton">
+            Continue Exploring
+        </button>
+
+    </div>
+</div>
+
+<script>
+
+// MOBILE MENU
+
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+});
+
+// SEARCH
+
+const searchInput = document.getElementById('searchInput');
+const cards = document.querySelectorAll('.topic-card');
+
+let activeFilter = 'all';
+
+function filterTopics() {
+
+    const query = searchInput.value.toLowerCase().trim();
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+
+        const title = card.dataset.title.toLowerCase();
+        const description = card.dataset.description.toLowerCase();
+        const category = card.dataset.category;
+
+        const matchesSearch =
+            title.includes(query) || description.includes(query);
+
+        const matchesFilter =
+            activeFilter === 'all' || category === activeFilter;
+
+        if (matchesSearch && matchesFilter) {
+            card.style.display = 'block';
+            visibleCount++;
+        } else {
+            card.style.display = 'none';
+        }
+
+    });
+
+    document.getElementById('noResults').style.display =
+        visibleCount === 0 ? 'block' : 'none';
+
+    document.getElementById('topicCount').textContent =
+        visibleCount + ' Topics';
+}
+
+function searchTopics() {
+    activeFilter = 'all';
+
+    document.querySelectorAll('.filter').forEach(button => {
+        button.classList.toggle(
+            'active',
+            button.dataset.filter === 'all'
+        );
+    });
+
+    document.querySelectorAll('.category').forEach(category => {
+        category.classList.toggle(
+            'selected',
+            category.dataset.category === 'all'
+        );
+    });
+
+    filterTopics();
+
+    document.querySelector('#topics').scrollIntoView({
+        behavior: 'smooth'
+    });
+}
+
+searchInput.addEventListener('input', filterTopics);
+
+// FILTER BUTTONS
+
+document.querySelectorAll('.filter').forEach(button => {
+
+    button.addEventListener('click', () => {
+
+        activeFilter = button.dataset.filter;
+
+        document.querySelectorAll('.filter').forEach(btn => {
+            btn.classList.remove('active');
+        });
+
+        button.classList.add('active');
+
+        document.querySelectorAll('.category').forEach(cat => {
+            cat.classList.toggle(
+                'selected',
+                cat.dataset.category === activeFilter
+            );
+        });
+
+        filterTopics();
+    });
+
+});
+
+// CATEGORY BUTTONS
+
+document.querySelectorAll('.category').forEach(category => {
+
+    category.addEventListener('click', () => {
+
+        activeFilter = category.dataset.category;
+
+        document.querySelectorAll('.category').forEach(cat => {
+            cat.classList.remove('selected');
+        });
+
+        category.classList.add('selected');
+
+        document.querySelectorAll('.filter').forEach(btn => {
+            btn.classList.toggle(
+                'active',
+                btn.dataset.filter === activeFilter
+            );
+        });
+
+        filterTopics();
+
+        document.querySelector('#topics').scrollIntoView({
+            behavior: 'smooth'
+        });
+    });
+
+});
+
+// TOPIC MODAL
+
+const modal = document.getElementById('topicModal');
+
+function openTopic(card) {
+
+    document.getElementById('modalTitle').textContent =
+        card.dataset.title;
+
+    document.getElementById('modalDescription').textContent =
+        card.dataset.description;
+
+    const categoryNames = {
+        climate: 'Climate Science',
+        energy: 'Renewable Energy',
+        pollution: 'Pollution',
+        nature: 'Biodiversity',
+        lifestyle: 'Sustainability'
+    };
+
+    document.getElementById('modalCategory').textContent =
+        categoryNames[card.dataset.category];
+
+    modal.classList.add('show');
+}
+
+cards.forEach(card => {
+
+    card.addEventListener('click', event => {
+
+        if (event.target.closest('.bookmark')) return;
+
+        openTopic(card);
+    });
+
+});
+
+// FEATURED STORY
+
+function openFeatured() {
+
+    document.getElementById('modalTitle').textContent =
+        'Our Planet Is Changing';
+
+    document.getElementById('modalCategory').textContent =
+        'Featured Story';
+
+    document.getElementById('modalDescription').textContent =
+        'Climate change is one of the defining challenges of our time. Rising temperatures, changing rainfall patterns, melting glaciers and extreme weather are affecting ecosystems and communities. Understanding these changes is an important first step towards building a sustainable future.';
+
+    modal.classList.add('show');
+}
+
+// CLOSE MODAL
+
+function closeModal() {
+    modal.classList.remove('show');
+}
+
+document.getElementById('closeModal').addEventListener('click', closeModal);
+document.getElementById('modalCloseButton').addEventListener('click', closeModal);
+
+modal.addEventListener('click', event => {
+    if (event.target === modal) closeModal();
+});
+
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeModal();
+});
+
+// BOOKMARKS
+
+document.querySelectorAll('.bookmark').forEach(button => {
+
+    button.addEventListener('click', event => {
+
+        event.stopPropagation();
+
+        button.classList.toggle('saved');
+
+        const icon = button.querySelector('i');
+
+        icon.classList.toggle('fa-regular');
+        icon.classList.toggle('fa-solid');
+
+    });
+
+});
+
+</script>
+
 </body>
 </html>
